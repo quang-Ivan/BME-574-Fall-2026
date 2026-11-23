@@ -1,0 +1,35 @@
+{
+ "track": "breast",
+ "zdim": 8,
+ "epochs": 300,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_train": 214,
+ "n_test": 178,
+ "test_prevalence": 0.5955,
+ "vae_naive": [
+  0.9788,
+  0.0003
+ ],
+ "vae_fitted": [
+  0.9723,
+  0.0024
+ ],
+ "sigma2_fitted": 0.11294,
+ "sigma2_factor": 4.4,
+ "baselines": {
+  "Mahalanobis": 0.9849,
+  "PCA reconstruction": 0.9556,
+  "one-class SVM": 0.9856,
+  "supervised (uses labels!)": 0.9945
+ },
+ "per_class_naive": {
+  "malignant": 0.9788
+ },
+ "per_class_fitted": {
+  "malignant": 0.9723
+ }
+}
