@@ -1,0 +1,29 @@
+[project]
+name = "bme574-a6"
+version = "0.1.0"
+description = "BME 574 Assignment 6 - character-level GPT on biomedical abstracts"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+
+# nanoGPT's README asks for torch, numpy, transformers, datasets, tiktoken,
+# wandb and tqdm. For this assignment you need four of those and not the rest:
+#
+#   torch       the model and the training loop
+#   numpy       prepare.py writes train.bin / val.bin
+#   tiktoken    sample.py imports it at the top of the file even for a
+#               character-level model, which never uses it
+#   matplotlib  only for plot_loss.py; drop it if you are not plotting
+#
+# Deliberately absent:
+#   transformers  imported lazily inside GPT.from_pretrained(), which is only
+#                 reached with init_from='gpt2*'. We train from scratch.
+#   datasets      only for downloading OpenWebText.
+#   wandb         imported inside `if wandb_log and master_process:`. Our
+#                 config sets wandb_log = False.
+#   tqdm          used by the OpenWebText preparation script only.
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "tiktoken>=0.7",
+    "matplotlib>=3.8",
+]
